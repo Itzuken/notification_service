@@ -1,31 +1,49 @@
 server:
-  port: 8081
+  port: 0  # Случайный порт
 
 spring:
+  cloud:
+    config:
+      enabled: false
   kafka:
     bootstrap-servers: localhost:9092
-    consumer:
-      group-id: notification-group
-      auto-offset-reset: earliest
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
-      properties:
-        spring.json.trusted.packages: "com.example.notification_service.dto"
-
   mail:
     host: localhost
     port: 1025
-    properties:
-      mail:
-        smtp:
-          auth: false
-          starttls:
-            enable: false
 
-app:
-  kafka:
-    topic: user-events
-
-logging:
-  level:
-    com.example.notification_service: DEBUG
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+#server:
+#  port: 8081
+#
+#spring:
+#  kafka:
+#    bootstrap-servers: localhost:9092
+#    consumer:
+#      group-id: notification-group
+#      auto-offset-reset: earliest
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+#      properties:
+#        spring.json.trusted.packages: "com.example.notification_service.dto"
+#
+#  mail:
+#    host: localhost
+#    port: 1025
+#    properties:
+#      mail:
+#        smtp:
+#          auth: false
+#          starttls:
+#            enable: false
+#
+#app:
+#  kafka:
+#    topic: user-events
+#
+#logging:
+#  level:
+#    com.example.notification_service: DEBUG
